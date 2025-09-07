@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reimagine.new - AI Image Transformation</title>
+    <link rel="stylesheet" href="index.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "safevalues/dom": "https://cdn.jsdelivr.net/npm/safevalues@1.2.0/dist/mjs/dom/index.js",
+          "safevalues/": "https://esm.sh/safevalues@^1.2.0/",
+          "safevalues": "https://cdn.jsdelivr.net/npm/safevalues@1.2.0/dist/mjs/index.js",
+          "markdown-it": "https://esm.sh/markdown-it@^14.1.0",
+          "sortablejs": "https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/modular/sortable.complete.esm.js",
+          "monaco-editor/": "https://esm.sh/monaco-editor@^0.52.2/",
+          "@monaco-editor/loader": "https://esm.sh/@monaco-editor/loader@^1.5.0"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="main-view">
+      <header class="main-header">
+        <h1>Reimagine.new</h1>
+        <p>AI-Powered Image Transformation</p>
+      </header>
+
+      <section class="services-container">
+        <h2>Choose a Professional Service</h2>
+        <div class="services-grid">
+          <div class="service-card" data-service="Photo Restoration" role="button" tabindex="0" aria-label="Photo Restoration: Repair scratches, improve focus, and colorize old photos.">
+            <div class="card-icon">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <h3>Photo Restoration</h3>
+            <p>Repair scratches, improve focus, and colorize old photos.</p>
+          </div>
+          <div class="service-card" data-service="Apparel" role="button" tabindex="0" aria-label="Apparel: Change clothing style, color, or type seamlessly.">
+            <div class="card-icon">
+              <i class="fa-solid fa-shirt"></i>
+            </div>
+            <h3>Apparel</h3>
+            <p>Change clothing style, color, or type seamlessly.</p>
+          </div>
+          <div class="service-card" data-service="Background" role="button" tabindex="0" aria-label="Background: Replace the background with anything you can imagine.">
+            <div class="card-icon">
+              <i class="fa-solid fa-mountain-sun"></i>
+            </div>
+            <h3>Background</h3>
+            <p>Replace the background with anything you can imagine.</p>
+          </div>
+          <div class="service-card" data-service="Object Inpainting" role="button" tabindex="0" aria-label="Object Inpainting: Add or remove any object from your photos.">
+            <div class="card-icon">
+              <i class="fa-solid fa-eraser"></i>
+            </div>
+            <h3>Object Inpainting</h3>
+            <p>Add or remove any object from your photos.</p>
+          </div>
+          <div class="service-card" data-service="Character Design" role="button" tabindex="0" aria-label="Character Design: Stylize your portraits into different artistic characters.">
+            <div class="card-icon">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <h3>Character Design</h3>
+            <p>Stylize your portraits into different artistic characters.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
