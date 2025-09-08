@@ -1,5 +1,5 @@
 {
-  "name": "re-image.new---ai-image-transformation",
+  "name": "choose-what-u-create---ai-image-transformation",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -9,11 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "safevalues": "1.2.0",
-    "markdown-it": "^14.1.0",
-    "sortablejs": "1.15.2",
-    "monaco-editor": "^0.52.2",
-    "@monaco-editor/loader": "^1.5.0"
+    "@google/genai": "^1.17.0"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

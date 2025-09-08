@@ -1,72 +1,141 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Reimagine.new - AI Image Transformation</title>
-    <link rel="stylesheet" href="index.css" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose What U Create - AI Image Transformation</title>
+    <link rel="stylesheet" href="index.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script type="importmap">
-      {
-        "imports": {
-          "safevalues/dom": "https://cdn.jsdelivr.net/npm/safevalues@1.2.0/dist/mjs/dom/index.js",
-          "safevalues/": "https://esm.sh/safevalues@^1.2.0/",
-          "safevalues": "https://cdn.jsdelivr.net/npm/safevalues@1.2.0/dist/mjs/index.js",
-          "markdown-it": "https://esm.sh/markdown-it@^14.1.0",
-          "sortablejs": "https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/modular/sortable.complete.esm.js",
-          "monaco-editor/": "https://esm.sh/monaco-editor@^0.52.2/",
-          "@monaco-editor/loader": "https://esm.sh/@monaco-editor/loader@^1.5.0"
-        }
+    {
+      "imports": {
+        "@google/genai": "https://aistudiocdn.com/@google/genai@^1.17.0"
       }
+    }
     </script>
-  </head>
-  <body>
+    <script type="module" src="index.tsx"></script>
+</head>
+<body>
     <main id="main-view">
-      <header class="main-header">
-        <h1>Reimagine.new</h1>
-        <p>AI-Powered Image Transformation</p>
-      </header>
-
-      <section class="services-container">
-        <h2>Choose a Professional Service</h2>
-        <div class="services-grid">
-          <div class="service-card" data-service="Photo Restoration" role="button" tabindex="0" aria-label="Photo Restoration: Repair scratches, improve focus, and colorize old photos.">
-            <div class="card-icon">
-              <i class="fa-solid fa-wand-magic-sparkles"></i>
-            </div>
-            <h3>Photo Restoration</h3>
-            <p>Repair scratches, improve focus, and colorize old photos.</p>
-          </div>
-          <div class="service-card" data-service="Apparel" role="button" tabindex="0" aria-label="Apparel: Change clothing style, color, or type seamlessly.">
-            <div class="card-icon">
-              <i class="fa-solid fa-shirt"></i>
-            </div>
-            <h3>Apparel</h3>
-            <p>Change clothing style, color, or type seamlessly.</p>
-          </div>
-          <div class="service-card" data-service="Background" role="button" tabindex="0" aria-label="Background: Replace the background with anything you can imagine.">
-            <div class="card-icon">
-              <i class="fa-solid fa-mountain-sun"></i>
-            </div>
-            <h3>Background</h3>
-            <p>Replace the background with anything you can imagine.</p>
-          </div>
-          <div class="service-card" data-service="Object Inpainting" role="button" tabindex="0" aria-label="Object Inpainting: Add or remove any object from your photos.">
-            <div class="card-icon">
-              <i class="fa-solid fa-eraser"></i>
-            </div>
-            <h3>Object Inpainting</h3>
-            <p>Add or remove any object from your photos.</p>
-          </div>
-          <div class="service-card" data-service="Character Design" role="button" tabindex="0" aria-label="Character Design: Stylize your portraits into different artistic characters.">
-            <div class="card-icon">
-              <i class="fa-solid fa-robot"></i>
-            </div>
-            <h3>Character Design</h3>
-            <p>Stylize your portraits into different artistic characters.</p>
-          </div>
+        <!-- Service Selection View -->
+        <div id="service-selection-view">
+            <header class="main-header">
+                <h1>Choose What U Create</h1>
+                <p>Instantly bring your ideas to life or select a service to transform your images with AI.</p>
+            </header>
+            
+            <!-- Direct Text-to-Image Prompt Area -->
+            <section id="main-prompt-section">
+                <div class="main-prompt-container">
+                    <textarea id="main-prompt-input" class="text-input" rows="3" placeholder="Describe the image you want to create... e.g., an astronaut riding a horse on Mars"></textarea>
+                    <button id="main-generate-btn" class="action-button">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Generate
+                    </button>
+                </div>
+            </section>
+            
+            <section class="services-container">
+                <h2>Bunları da deneyebilirsiniz.</h2>
+                <div class="services-grid">
+                    <div class="service-card" data-service="Apparel" tabindex="0" role="button" aria-label="Apparel Change">
+                        <i class="card-icon fa-solid fa-shirt"></i>
+                        <h3>Apparel</h3>
+                        <p>Change clothing in photos, add custom logos, or try on different brand styles.</p>
+                    </div>
+                     <div class="service-card" data-service="Poster Design" tabindex="0" role="button" aria-label="Poster Design">
+                        <i class="card-icon fa-solid fa-pen-ruler"></i>
+                        <h3>Akıllı Poster Tasarımı</h3>
+                        <p>Upload an image to generate and customize professional poster designs instantly.</p>
+                    </div>
+                    <div class="service-card" data-service="Photo Restoration" tabindex="0" role="button" aria-label="Photo Restoration">
+                        <i class="card-icon fa-solid fa-clock-rotate-left"></i>
+                        <h3>Photo Restoration</h3>
+                        <p>Automatically repair old, scratched, or faded photos to their former glory.</p>
+                    </div>
+                    <div class="service-card" data-service="Background" tabindex="0" role="button" aria-label="Background Change">
+                        <i class="card-icon fa-solid fa-panorama"></i>
+                        <h3>Background</h3>
+                        <p>Change the background of any photo by describing the new scene you want.</p>
+                    </div>
+                    <div class="service-card" data-service="Obje Düzenleme" tabindex="0" role="button" aria-label="Object Editing">
+                        <i class="card-icon fa-solid fa-square-pen"></i>
+                        <h3>Obje Düzenleme</h3>
+                        <p>Add, remove, or modify objects in your photos seamlessly with a text prompt.</p>
+                    </div>
+                     <div class="service-card" data-service="Character Design" tabindex="0" role="button" aria-label="Character Design">
+                        <i class="card-icon fa-solid fa-masks-theater"></i>
+                        <h3>Character Design</h3>
+                        <p>Transform portraits into various artistic styles like cartoon, anime, or digital painting.</p>
+                    </div>
+                </div>
+            </section>
         </div>
-      </section>
+
+        <!-- Image Editor View -->
+        <div id="image-editor-view" class="hidden">
+            <header class="editor-header">
+                 <button id="back-button" aria-label="Go back to service selection">
+                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    <span>Back</span>
+                 </button>
+                 <h2 id="service-title"></h2>
+            </header>
+            <div class="editor-content">
+                <div id="image-preview-container" role="img" aria-label="Image preview area">
+                    <div class="preview-placeholder">
+                        <i class="fa-solid fa-image" aria-hidden="true"></i>
+                        <p>Your image will appear here</p>
+                    </div>
+                </div>
+                <div class="zoom-controls">
+                    <button id="zoom-in-btn" aria-label="Zoom in"><i class="fa-solid fa-plus" aria-hidden="true"></i></button>
+                    <button id="zoom-out-btn" aria-label="Zoom out"><i class="fa-solid fa-minus" aria-hidden="true"></i></button>
+                    <button id="zoom-reset-btn" aria-label="Reset zoom"><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i></button>
+                </div>
+                <div class="upload-controls">
+                    <input type="file" id="image-upload-input" accept="image/*" class="hidden-input">
+                    <label for="image-upload-input" class="upload-button" role="button" tabindex="0">
+                        <i class="fa-solid fa-upload" aria-hidden="true"></i> Choose an Image
+                    </label>
+                    <button id="download-image-btn" class="download-button hidden">
+                        <i class="fa-solid fa-download" aria-hidden="true"></i> Download
+                    </button>
+                     <button id="share-image-btn" class="share-button hidden">
+                        <i class="fa-solid fa-share-alt" aria-hidden="true"></i> Share
+                    </button>
+                </div>
+                <div id="service-controls-container">
+                    <!-- Service-specific controls will be rendered here by JS -->
+                </div>
+            </div>
+        </div>
     </main>
-    <script type="module" src="/index.tsx"></script>
-  </body>
+
+    <!-- Share Modal -->
+    <div id="share-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="share-modal-title">
+        <div class="modal-content">
+            <header class="modal-header">
+                <h3 id="share-modal-title">Share Your Creation</h3>
+                <button id="close-modal-btn" class="close-button" aria-label="Close modal">&times;</button>
+            </header>
+            <div class="modal-body">
+                <p>Here's a preview of your before & after collage:</p>
+                <div class="collage-preview-container">
+                     <div class="spinner-container" style="display: none;">
+                        <div class="spinner"></div>
+                    </div>
+                    <img id="collage-preview-img" alt="Collage preview of before and after images">
+                </div>
+            </div>
+            <footer class="modal-footer">
+                <button id="web-share-btn" class="action-button" disabled>
+                    <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share Now
+                </button>
+            </footer>
+        </div>
+    </div>
+    <footer class="app-footer">
+        <p>Made by Berk Bora</p>
+    </footer>
+</body>
 </html>
